@@ -1,12 +1,22 @@
 # DCAD
 
-DCAD: Control-Flow Anomaly Detection on Unseen Process Variants via Masked Diffusion
+Control-Flow Anomaly Detection on Unseen Process Variants via Masked Diffusion
 
-## Source excerpts
+DCAD detects control-flow anomalies by predicting masked activities in process
+traces. EM-DCAD adapts event masking to transition rarity. TN-DCAD adapts the
+noise levels and training weights to trace alignment costs.
 
-Selected Python excerpts accompany the paper. The fragments depend on omitted context and cannot be run directly.
+## Methods
 
-- [Shared denoising model](methods/architecture.md)
-- [DCAD, EM-DCAD, and TN-DCAD training](methods/training.md)
-- [Shared inference](methods/inference.md)
-- [Observed variant coverage](evaluation/variant_coverage.md)
+- [Shared Transformer denoiser](methods/architecture.py)
+- [DCAD and EM-DCAD training](methods/training.py)
+- [TN-DCAD training](methods/trace_noising.py)
+- [Shared anomaly scoring](methods/inference.py)
+
+## Observed variant coverage
+
+The evaluation varies the share of normal variants observed during training.
+Each coverage level uses a prefix of the same discovery order, and the test
+sets for each log share the same labeled anomalous traces.
+
+- [Variant discovery and test-set consistency](evaluation/variant_coverage.py)
