@@ -20,3 +20,4 @@ Each coverage level uses a prefix of the same discovery order, and the test
 sets for each log share the same labeled anomalous traces.
 
 - [Variant discovery and test-set consistency](evaluation/variant_coverage.py)
+- [Experiment data and sources](data/variant_coverage/README.md)
