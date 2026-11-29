@@ -40,6 +40,19 @@ The three methods share the same event and trace scoring procedure under multipl
 ## Mean event negative log-likelihood
 
 ```python
+            mask_ratios = (
+                torch.tensor(conditioning_values, dtype=torch.float32, device=device)
+                .repeat_interleave(num_mask_samples)
+                .unsqueeze(1)
+                .expand(total_eval_steps, num_events)
+                .reshape(-1)
+            )
+            expanded_row_indices = torch.arange(num_events * total_eval_steps, device=device)
+            logits = model(
+                input_ids=expanded_input_ids,
+                attention_mask=expanded_attention_mask,
+                mask_ratios=mask_ratios,
+            )
             masked_logits = logits[expanded_row_indices, expanded_positions, :]
             probabilities = torch.softmax(masked_logits, dim=-1)
             true_probabilities = probabilities.gather(1, expanded_targets.unsqueeze(1)).squeeze(1)

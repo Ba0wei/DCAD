@@ -67,7 +67,43 @@
         ]
 ```
 
+## Masked input and label construction
+
+```python
+            sampled_ratio = t_min + rng.random() * (t_max - t_min)
+            selected = masker.sample_positions(seq, sampled_ratio, rng=rng)
+            input_ids, labels, actual_mask_ratio = mask_sequence_at_indices(
+                token_ids=seq,
+                mask_token_id=mask_token_id,
+                indices=selected,
+                ignore_index=IGNORE_INDEX,
+            )
+```
+
+```python
+    selected = {int(index) for index in indices}
+    actual_mask_ratio = len(selected) / seq_len
+    input_ids = []
+    labels = []
+
+    for index, token_id in enumerate(token_ids):
+        if index in selected:
+            input_ids.append(mask_token_id)
+            labels.append(int(token_id))
+        else:
+            input_ids.append(int(token_id))
+            labels.append(ignore_index)
+```
+
 ## Masked loss for DCAD and EM-DCAD
+
+```python
+def compute_mdlm_loss_weight(mask_ratios: torch.Tensor, eps: float = 1e-5) -> torch.Tensor:
+    mask_ratios = mask_ratios.clamp(min=eps, max=1.0 - eps)
+    sigma = -torch.log1p(-mask_ratios)
+    dsigma = 1.0 / (1.0 - mask_ratios)
+    return dsigma / torch.expm1(sigma)
+```
 
 ```python
             weights = compute_mdlm_loss_weight(mask_ratios).view(batch_size, 1)

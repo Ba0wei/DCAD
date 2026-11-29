@@ -23,6 +23,18 @@ DCAD, EM-DCAD, and TN-DCAD use the same Transformer encoder to predict activity 
         self.output_layer = nn.Linear(d_model, vocab_size)
 ```
 
+## Learned position embeddings
+
+```python
+        self.position_embeddings = nn.Embedding(max_len, d_model)
+
+    def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
+        batch_size, seq_len = input_ids.size()
+        device = input_ids.device
+        position_ids = torch.arange(seq_len, device=device).unsqueeze(0).expand(batch_size, seq_len)
+        return self.position_embeddings(position_ids)
+```
+
 ## Mask-ratio conditioning and activity logits
 
 ```python

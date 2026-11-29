@@ -5,6 +5,15 @@ Each coverage level uses a prefix of the same variant order. The test sets share
 ## Greedy activity coverage and variant discovery
 
 ```python
+    variants = list(log.variants)
+    budgets = [round(ratio * len(variants)) for ratio in ratios]
+    if any(budget < 1 or budget >= len(variants) for budget in budgets):
+        raise ValueError("Rounded variant budgets must leave at least one variant in each partition.")
+    rng = random.Random(seed)
+    activities = {variant: set(variant) for variant in variants}
+    uncovered = set().union(*activities.values())
+    remaining = list(log.cases)
+    rng.shuffle(remaining)
     cover = []
     while uncovered:
         # max returns the first maximum: the seeded order breaks ties reproducibly.
@@ -15,6 +24,13 @@ Each coverage level uses a prefix of the same variant order. The test sets share
 ```
 
 ```python
+    cover_variants = {case.sequence for case in cover}
+    if len(cover_variants) > min(budgets):
+        raise ValueError(
+            f"{log.path.stem}, seed={seed}: greedy activity cover needs {len(cover)} variants, "
+            f"but the smallest budget is {min(budgets)}. No split written for this seed. "
+            "This is a construction failure, not a proof that no smaller cover exists."
+        )
     rng.shuffle(remaining)
     traces = cover + remaining
     return DiscoveryOrder(list(dict.fromkeys(case.sequence for case in traces)),
