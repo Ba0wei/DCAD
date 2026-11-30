@@ -16,7 +16,12 @@ multi-view noising, to mitigate false alarms caused by locally rare transitions 
 ## Different observed-to-unseen normal variant ratios
 
 We evaluate the three DCAD methods at five observed-to-unseen normal variant
-ratios with nested observed variant sets ($\mathcal{V}_{20}^{O} \subseteq \mathcal{V}_{40}^{O} \subseteq \mathcal{V}_{60}^{O} \subseteq \mathcal{V}_{80}^{O} \subseteq \mathcal{V}_{90}^{O}$).
+ratios with nested observed variant sets.
+
+```math
+\mathcal{V}_{20}^{O} \subseteq \mathcal{V}_{40}^{O} \subseteq \mathcal{V}_{60}^{O} \subseteq \mathcal{V}_{80}^{O} \subseteq \mathcal{V}_{90}^{O}
+```
+
 For each log, every test set combines all unseen normal traces with the same
 fixed set of anomalous traces.
 
