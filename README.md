@@ -19,7 +19,7 @@ The evaluation varies the share of normal variants observed during training.
 Each coverage level uses a prefix of the same discovery order, and the test
 sets for each log share the same labeled anomalous traces.
 
-- [Variant discovery and test-set consistency](evaluation/variant_coverage.py)
+- [Observed-to-unseen normal variant splits and fixed anomaly checks](evaluation/variant_coverage.py)
 - [Experiment data](data/variant_coverage/README.md)
 
 ## Sources and terms
