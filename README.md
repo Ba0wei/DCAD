@@ -1,10 +1,10 @@
-# DCAD
+# DCAD: Control-Flow Anomaly Detection on Unseen Process Variants via Masked Diffusion
 
-Control-Flow Anomaly Detection on Unseen Process Variants via Masked Diffusion
-
-DCAD detects control-flow anomalies by predicting masked activities in process
-traces. EM-DCAD adapts event masking to transition rarity. TN-DCAD adapts the
-noise levels and training weights to trace alignment costs.
+**Abstract**: Anomaly detection is an important task in business process management, helping ensure compliant and reliable process execution. Existing methods typically learn patterns of normal behavior from event logs and classify process executions that deviate from these patterns as anomalous. In practice, however,
+event logs rarely capture all valid process variants. Consequently, existing methods may misclassify unseen but valid variants as anomalies. To address this
+problem, we propose Masked Diffusion for Control-Flow Anomaly Detection (DCAD), a framework based on masked diffusion. By performing masked event recovery tasks across multiple noise levels, DCAD learns activity dependencies within normal control flows, thereby extending the boundary of normal behavior to accommodate valid but unseen variants. During detection, anomaly scores are derived from the difficulty of recovering masked events, enabling both
+trace-level anomaly detection and event-level anomaly localization. We further introduce two strategies, event-level adaptive masking and trace-level
+multi-view noising, to mitigate false alarms caused by locally rare transitions and global path deviations, respectively. Experiments on both real-life and synthetic event logs demonstrate that DCAD generally outperforms the compared baselines in trace-level and event-level anomaly detection. A case study further shows that the proposed framework can effectively detect anomalous behavior while avoiding false alarms on unseen but valid process variants.
 
 ## Methods
 
@@ -13,16 +13,17 @@ noise levels and training weights to trace alignment costs.
 - [TN-DCAD training](methods/trace_noising.py)
 - [Shared anomaly scoring](methods/inference.py)
 
-## Observed variant coverage
+## Different observed-to-unseen normal variant ratios
 
-The evaluation varies the share of normal variants observed during training.
-Each coverage level uses a prefix of the same discovery order, and the test
-sets for each log share the same labeled anomalous traces.
+We evaluate the three DCAD methods at five observed-to-unseen normal variant
+ratios with nested observed variant sets ($\mathcal{V}_{20}^{O} \subseteq \mathcal{V}_{40}^{O} \subseteq \mathcal{V}_{60}^{O} \subseteq \mathcal{V}_{80}^{O} \subseteq \mathcal{V}_{90}^{O}$).
+For each log, every test set combines all unseen normal traces with the same
+fixed set of anomalous traces.
 
-- [Observed-to-unseen normal variant splits and fixed anomaly checks](evaluation/variant_coverage.py)
+- [Experiment code](evaluation/variant_coverage.py)
 - [Experiment data](data/variant_coverage/README.md)
 
-## Sources and terms
+## Source datasets
 
 The BPI Challenge data are adapted from event logs published by Boudewijn van Dongen,
 Eindhoven University of Technology, through 4TU.ResearchData.
@@ -36,7 +37,3 @@ Eindhoven University of Technology, through 4TU.ResearchData.
 | [BPIC15_4](data/variant_coverage/BPIC15_4/) | [BPI Challenge 2015 Municipality 4](https://doi.org/10.4121/uuid:679b11cf-47cd-459e-a6de-9ca614e25985) |
 | [BPIC15_5](data/variant_coverage/BPIC15_5/) | [BPI Challenge 2015 Municipality 5](https://doi.org/10.4121/uuid:b32c6fe5-f212-4286-9774-58dd53511cf8) |
 | [BPIC17](data/variant_coverage/BPIC17/) | [BPI Challenge 2017](https://doi.org/10.4121/uuid:5f3067df-f10b-45da-b98b-86ae4c7a310b) |
-
-The BPI Challenge data are distributed for non-commercial use under the
-[4TU General Terms of Use](https://doi.org/10.4121/resource:terms_of_use).
-Retain this source attribution in any subsequent redistribution.
