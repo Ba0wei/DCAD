@@ -12,8 +12,6 @@ Each log and coverage directory contains three compressed files.
 - `test.json.gz` contains the held-out normal traces and labeled anomalies.
   The five coverage levels for each log share the same anomalous traces.
 
-[SHA-256 checksums](SHA256SUMS) cover the compressed files as distributed.
-
 ## Sources and terms
 
 The data are adapted from event logs published by Boudewijn van Dongen,
